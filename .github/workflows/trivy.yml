@@ -1,3 +1,4 @@
+
 name: Trivy Security Scan
 
 on: [push, pull_request]
@@ -13,6 +14,7 @@ jobs:
         with:
           scan-type: fs
           scan-ref: .
+          scanners: vuln,misconfig,secret
           format: json
           output: report.json
           exit-code: '0'
